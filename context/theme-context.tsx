@@ -36,6 +36,9 @@ export default function ThemeContextProvider({
     const localTheme = window.localStorage.getItem("theme") as Theme | null;
 
     if (localTheme) {
+      // The saved theme lives in localStorage, which only exists after mount;
+      // reading it during render would make the server and client HTML differ.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTheme(localTheme);
 
       if (localTheme === "dark") {

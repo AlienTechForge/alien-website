@@ -1,10 +1,10 @@
 # 🚀 個人作品集網站模板
 
-![Next.js](https://img.shields.io/badge/Next.js-13.4.8-black)
-![React](https://img.shields.io/badge/React-18.2.0-blue)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.1.5-blue)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.3.2-38B2AC)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-10.12.17-purple)
+![Next.js](https://img.shields.io/badge/Next.js-16.5.0-black)
+![React](https://img.shields.io/badge/React-19.3.1-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-blue)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.3.5-38B2AC)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-14.14.0-purple)
 
 這是一個使用 Next.js、React、TypeScript 和 TailwindCSS 構建的現代化個人作品集網站模板。網站包含響應式設計，動畫效果，以及多個可自定義的部分，讓您可以展示您的專業技能和項目。
 
@@ -23,11 +23,11 @@
 
 ## 🛠️ 技術棧
 
-- **框架**: [Next.js 13](https://nextjs.org/) (App Router)
-- **前端庫**: [React 18](https://reactjs.org/)
+- **框架**: [Next.js 16](https://nextjs.org/) (App Router)
+- **前端庫**: [React 19](https://reactjs.org/)
 - **樣式**: [TailwindCSS](https://tailwindcss.com/)
 - **動畫**: [Framer Motion](https://www.framer.com/motion/)
-- **3D 效果**: [Three.js](https://threejs.org/) 與 [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/)
+- **粒子背景**: Canvas 2D（`components/ParticleBackground.tsx`）
 - **表單處理**: [React Email](https://react.email/) 與 [Resend](https://resend.io/)
 - **語言**: [TypeScript](https://www.typescriptlang.org/)
 
@@ -35,7 +35,7 @@
 
 在開始之前，請確保您已安裝：
 
-- Node.js 16.8 或更高版本
+- Node.js 20.9 或更高版本（Docker 映像使用 Node 26）
 - npm 或 yarn 或 pnpm
 
 ## 🚀 快速開始
@@ -123,7 +123,7 @@ pnpm start
 
 ### 3. 顏色和主題
 
-修改 `tailwind.config.js` 文件來自定義顏色方案和其他主題設置。
+修改 `app/globals.css` 的 `@theme` 區塊來自定義顏色方案和其他主題設置（Tailwind CSS v4 不再使用 `tailwind.config.js`）。
 
 ### 4. 組件
 

@@ -5,8 +5,6 @@ import { Resend } from "resend";
 import { validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export const sendEmail = async (formData: FormData) => {
   const senderEmail = formData.get('傳送Email');
   const message = formData.get('訊息');
@@ -28,18 +26,35 @@ export const sendEmail = async (formData: FormData) => {
     };
   }
 
+  // Create the client per request: the Resend constructor throws when the key
+  // is missing, so a module-level client breaks the whole action module.
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return {
+      error: "郵件服務尚未設定，請改用 Email 聯絡",
+    };
+  }
+
   let data;
   try {
-    data = await resend.emails.send({
+    const resend = new Resend(apiKey);
+    // resend v6 resolves with { data, error } instead of throwing API errors.
+    const result = await resend.emails.send({
       from: "Contact Form <onboarding@resend.dev>",
       to: "jason6080717@gmail.com",
       subject: "來自個人網站聯絡表單的訊息",
-      reply_to: senderEmail,
+      replyTo: senderEmail,
       react: React.createElement(ContactFormEmail, {
         message: message,
         senderEmail: senderEmail,
       }),
     });
+    if (result.error) {
+      return {
+        error: getErrorMessage(result.error),
+      };
+    }
+    data = result.data;
   } catch (error: unknown) {
     return {
       error: getErrorMessage(error),
