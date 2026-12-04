@@ -94,7 +94,7 @@ export default function Skills() {
     <section
       id="skills"
       ref={ref}
-      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
+      className="mb-28 max-w-212 scroll-mt-28 text-center sm:mb-40"
     >
       <SectionHeading>我會的技能</SectionHeading>
       {/* <p className="text-gray-700 dark:text-white/80 mb-8">懸停在技能上可查看詳細資訊和相關專案經驗</p> */}

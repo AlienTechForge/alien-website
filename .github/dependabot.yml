@@ -1,0 +1,62 @@
+# Dependabot 每週檢查依賴新版本並開 PR。這個 repo 沒有 PR CI 和測試，請先在本機跑 lint／build 再由人合併。
+# 合併到 main 會立即建映像並重新部署個人網站容器；Dependabot 本身不會部署任何東西。
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    # 只提議已發布滿一週的版本。
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # eslint-config-next 與 typescript-eslint 目前只支援 TypeScript < 6.1。
+      - dependency-name: "typescript"
+        versions: [">= 6.1.0"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    # 只提議已發布滿一週的版本。
+    cooldown:
+      default-days: 7
+    groups:
+      docker-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Node 映像只跟 LTS 大版本，由人手動升級。
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    # 只提議已發布滿一週的版本。
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
