@@ -38,6 +38,6 @@
   },
   "devDependencies": {
     "@types/react-vertical-timeline-component": "^3.3.3",
-    "wrangler": "^4.16.0"
+    "wrangler": "^4.171.0"
   }
 }
