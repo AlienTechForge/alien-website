@@ -9,6 +9,10 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: production-site
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: self-hosted
@@ -35,40 +39,39 @@ jobs:
         with:
           context: .
           push: true
-          build-args: |
-            RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}
           tags: |
             ghcr.io/alientechforge/site-app:latest
             ghcr.io/alientechforge/site-app:${{ github.sha }}
 
-      - name: Deploy - Stop old container
+      - name: Deploy and check container
+        env:
+          IMAGE: ghcr.io/alientechforge/site-app:${{ github.sha }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: |
-          docker stop site || true
-          docker rm site || true
+          set -eu
+          : "${RESEND_API_KEY:?Missing repository secret RESEND_API_KEY}"
+          docker pull "$IMAGE"
+          previous_image=$(docker inspect --format '{{.Image}}' site 2>/dev/null || true)
 
-      - name: Deploy - Start new container
-        run: |
-          docker pull ghcr.io/alientechforge/site-app:${{ github.sha }}
-          docker run -d \
-            -p 2999:3000 \
-            --restart=unless-stopped \
-            --name site \
-            ghcr.io/alientechforge/site-app:${{ github.sha }}
+          start_site() {
+            docker run -d --env RESEND_API_KEY -p 2999:3000 \
+              --restart=unless-stopped --name site "$1"
+          }
 
-      - name: Health Check
-        run: |
-          echo "Waiting for container to start..."
-          sleep 10
-          if docker ps --filter "name=^site$" --filter "status=running" | grep -q site; then
-            echo "Container is running"
-          else
-            echo "Container failed to start, rolling back..."
-            docker stop site || true
-            docker rm site || true
-            docker run -d \
-              -p 2999:3000 \
-              --restart=unless-stopped \
-              --name site \
-              ghcr.io/alientechforge/site-app:latest
-            exit 1
+          if [ -n "$previous_image" ]; then
+            docker stop site
+            docker rm site
           fi
+          if start_site "$IMAGE"; then
+            for attempt in {1..10}; do
+              if curl --fail --silent --output /dev/null --max-time 3 http://127.0.0.1:2999/; then
+                exit 0
+              fi
+              sleep 2
+            done
+          fi
+          docker rm -f site || true
+          if [ -n "$previous_image" ]; then
+            start_site "$previous_image"
+          fi
+          exit 1
