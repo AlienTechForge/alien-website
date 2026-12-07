@@ -9,8 +9,6 @@ FROM node:26-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ARG RESEND_API_KEY
-ENV RESEND_API_KEY=$RESEND_API_KEY
 RUN npm run build
 
 # Stage 3: 執行階段（僅包含 standalone 產出）

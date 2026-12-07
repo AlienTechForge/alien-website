@@ -165,6 +165,10 @@ pnpm start
 - [AWS Amplify](https://aws.amazon.com/amplify/)
 - [GitHub Pages](https://pages.github.com/) (需要額外配置)
 
+### 自架容器
+
+部署聯絡表單時，請在儲存庫的 Actions secrets 設定 `RESEND_API_KEY`。部署步驟會將金鑰傳入正式容器。映像建置不需要金鑰。推送映像到 GHCR 使用 Actions 自動提供的 `GITHUB_TOKEN`。
+
 ### Vercel 部署（推薦）
 
 最簡單的部署方法是使用 Vercel 平台：
