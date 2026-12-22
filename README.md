@@ -167,6 +167,8 @@ pnpm start
 
 ### 自架容器
 
+合併到 `main` 後，`.github/workflows/deploy.yml` 會自動建置映像、推送到 GHCR 並更新正式容器。新容器沒有通過首頁檢查時，會換回前一版映像，這次部署顯示失敗。也可以在 Actions 手動執行「Build and Deploy」。不要在本機手動推送映像或啟動正式容器。
+
 部署聯絡表單時，請在儲存庫的 Actions secrets 設定 `RESEND_API_KEY`。部署步驟會將金鑰傳入正式容器。映像建置不需要金鑰。推送映像到 GHCR 使用 Actions 自動提供的 `GITHUB_TOKEN`。
 
 ### Vercel 部署（推薦）
