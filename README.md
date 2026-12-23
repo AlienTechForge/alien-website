@@ -148,6 +148,20 @@ pnpm start
 3. 在 `email/contact-form-email.tsx` 中自定義郵件模板
 4. 在 `actions/sendEmail.ts` 中更新發件人和收件人電子郵件地址
 
+表單有送信上限，超過時訪客會看到「請稍後再試，或直接寄 Email 聯絡」的提示，不會寄信：
+
+| 環境變數 | 預設值 | 說明 |
+|---|---|---|
+| `CONTACT_LIMIT_PER_IP_PER_HOUR` | 5 | 同一個來源 IP 每小時最多送出的次數 |
+| `CONTACT_LIMIT_PER_DAY` | 50 | 全站每 24 小時最多送出的次數 |
+
+- 次數記在伺服器行程的記憶體裡，重新啟動（例如重新部署）後歸零。
+- 來源 IP 取自反向代理設定的 `X-Real-IP` 標頭；沒有這個標頭時，所有訪客共用同一個計數。
+- 設定值不是正整數時使用預設值。
+- 自架容器要調整上限時，需要在 `.github/workflows/deploy.yml` 的 `docker run` 加上對應的 `--env`。
+
+規則與測試在 `lib/contact.ts`、`test/contact.test.mjs`；`npm test` 不會真的寄信，也不需要金鑰。
+
 ## 📱 響應式設計
 
 網站已針對以下設備進行優化：
