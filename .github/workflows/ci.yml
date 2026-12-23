@@ -38,6 +38,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # The mail sender is a stand-in in these tests. No key is needed.
+      - name: Test
+        run: npm test
+
       # next build also runs the TypeScript check.
       - name: Build
         run: npm run build
