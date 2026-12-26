@@ -43,6 +43,7 @@
     },
     "eslint-plugin-import": {
       "eslint": "$eslint"
-    }
+    },
+    "domutils": "^4.1.0"
   }
 }
